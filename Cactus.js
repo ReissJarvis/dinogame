@@ -16,6 +16,14 @@ export default class Cactus {
     this.ctx.drawImage(this.image, this.x, this.y, this.width, this.height);
   }
 
+  hasDied(sprite) {
+    if (this.collideWith(sprite) && sprite.falling) {
+      return true;
+    }
+
+    return false;
+  }
+
   collideWith(sprite) {
     const adjustBy = 1.4;
     if (
